@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ETA Clock — UI Mockup</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #12111F;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+    color: #FFFFFE;
+    padding: 40px 20px;
+  }
+  h1 {
+    text-align: center;
+    color: #6C63FF;
+    font-size: 28px;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+  .subtitle {
+    text-align: center;
+    color: #A7A9BE;
+    font-size: 14px;
+    margin-bottom: 48px;
+  }
+  .screens {
+    display: flex;
+    gap: 28px;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .screen-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .screen-label {
+    color: #A7A9BE;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+  }
+  /* Phone frame */
+  .phone {
+    width: 320px;
+    background: #0F0E17;
+    border-radius: 40px;
+    border: 3px solid #2D2B45;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.6), 0 0 40px rgba(108,99,255,0.15);
+    position: relative;
+  }
+  .notch {
+    background: #0F0E17;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid #1C1B2E;
+  }
+  .notch-pill {
+    width: 90px;
+    height: 16px;
+    background: #1C1B2E;
+    border-radius: 10px;
+  }
+  .screen-body { padding: 0; }
+
+  /* ── HOME SCREEN ── */
+  .home-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 16px 12px;
+    border-bottom: 1px solid #2D2B45;
+  }
+  .home-title { font-size: 24px; font-weight: 800; color: #6C63FF; letter-spacing: 0.5px; }
+  .add-btn {
+    width: 36px; height: 36px;
+    background: #6C63FF;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; line-height: 1; color: #fff;
+    font-weight: 300;
+  }
+  .section-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #A7A9BE;
+    font-weight: 700;
+    padding: 12px 16px 6px;
+  }
+  .alarm-card {
+    margin: 0 12px 10px;
+    background: #1C1B2E;
+    border-radius: 14px;
+    padding: 14px;
+    border: 1px solid #2D2B45;
+  }
+  .alarm-card.active {
+    border-color: #6C63FF;
+    box-shadow: 0 0 16px rgba(108,99,255,0.25);
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+  .card-title-row { display: flex; align-items: center; gap: 6px; flex: 1; }
+  .card-icon { font-size: 16px; }
+  .card-title { font-size: 15px; font-weight: 700; }
+  .status-badge {
+    display: flex; align-items: center; gap: 4px;
+    padding: 2px 8px;
+    border-radius: 99px;
+    border: 1px solid #6C63FF;
+    background: rgba(108,99,255,0.15);
+    font-size: 9px; font-weight: 800; color: #6C63FF;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .status-badge.done {
+    border-color: #A7A9BE;
+    background: rgba(167,169,190,0.1);
+    color: #A7A9BE;
+  }
+  .status-dot {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: #6C63FF;
+  }
+  .status-dot.done { background: #A7A9BE; }
+  .card-address { font-size: 11px; color: #A7A9BE; margin-bottom: 3px; }
+  .card-trigger { font-size: 11px; color: #6C63FF; font-weight: 600; }
+  .card-actions { display: flex; gap: 8px; margin-top: 10px; }
+  .btn-view {
+    flex: 1; background: rgba(108,99,255,0.15);
+    border: 1px solid #6C63FF; border-radius: 8px;
+    padding: 7px; text-align: center;
+    font-size: 12px; color: #6C63FF; font-weight: 600;
+  }
+  .btn-stop {
+    flex: 1; background: rgba(242,95,76,0.15);
+    border: 1px solid #F25F4C; border-radius: 8px;
+    padding: 7px; text-align: center;
+    font-size: 12px; color: #F25F4C; font-weight: 600;
+  }
+
+  /* ── CREATE ALARM ── */
+  .create-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-bottom: 1px solid #2D2B45;
+  }
+  .back-text { color: #6C63FF; font-size: 14px; }
+  .create-title { font-size: 16px; font-weight: 700; }
+  .step-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    gap: 0;
+  }
+  .step-dot {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 2px solid #2D2B45;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; color: #A7A9BE;
+  }
+  .step-dot.active { border-color: #6C63FF; background: #6C63FF; color: #fff; }
+  .step-dot.done { border-color: #6C63FF; background: #6C63FF; color: #fff; }
+  .step-line { width: 40px; height: 2px; background: #2D2B45; }
+  .step-line.active { background: #6C63FF; }
+  .create-body { padding: 0 16px 16px; }
+  .step-title { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+  .search-box {
+    display: flex; align-items: center;
+    background: #1C1B2E;
+    border: 1px solid #2D2B45;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+  .search-icon { color: #A7A9BE; font-size: 14px; }
+  .search-text { color: #A7A9BE; font-size: 14px; }
+  .prediction {
+    padding: 10px 12px;
+    border-bottom: 1px solid #2D2B45;
+    background: #1C1B2E;
+    border-radius: 10px;
+    margin-bottom: 6px;
+  }
+  .pred-main { font-size: 14px; font-weight: 600; }
+  .pred-sub { font-size: 11px; color: #A7A9BE; margin-top: 2px; }
+
+  /* Step 2 */
+  .mode-row { display: flex; gap: 8px; margin-bottom: 20px; }
+  .mode-btn {
+    flex: 1; background: #1C1B2E;
+    border: 2px solid #2D2B45; border-radius: 12px;
+    padding: 12px 6px; text-align: center;
+  }
+  .mode-btn.active { border-color: #6C63FF; background: rgba(108,99,255,0.15); }
+  .mode-emoji { font-size: 22px; display: block; margin-bottom: 4px; }
+  .mode-label { font-size: 11px; color: #A7A9BE; font-weight: 600; }
+  .mode-btn.active .mode-label { color: #6C63FF; }
+  .trigger-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px; margin-bottom: 8px;
+    background: #1C1B2E;
+    border: 1px solid #2D2B45; border-radius: 12px;
+  }
+  .trigger-row.selected { border-color: #6C63FF; background: rgba(108,99,255,0.12); }
+  .radio {
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 2px solid #2D2B45;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .radio.selected { border-color: #6C63FF; }
+  .radio-dot { width: 9px; height: 9px; border-radius: 50%; background: #6C63FF; }
+  .trigger-emoji { font-size: 18px; }
+  .trigger-text { font-size: 13px; color: #A7A9BE; }
+  .trigger-row.selected .trigger-text { color: #6C63FF; font-weight: 600; }
+
+  /* Footer */
+  .screen-footer {
+    display: flex; gap: 8px;
+    padding: 12px 16px 20px;
+    border-top: 1px solid #2D2B45;
+    background: #0F0E17;
+  }
+  .btn-back-footer {
+    padding: 12px 16px; border-radius: 99px;
+    border: 1px solid #2D2B45; color: #A7A9BE;
+    font-size: 14px; font-weight: 600; background: transparent;
+    text-align: center;
+  }
+  .btn-next {
+    flex: 1; padding: 12px;
+    background: #6C63FF; border-radius: 99px;
+    font-size: 15px; font-weight: 700; color: #fff;
+    text-align: center;
+  }
+  .btn-start {
+    flex: 1; padding: 12px;
+    background: #2CB67D; border-radius: 99px;
+    font-size: 15px; font-weight: 700; color: #fff;
+    text-align: center;
+  }
+
+  /* ── ACTIVE ALARM SCREEN ── */
+  .map-area {
+    height: 220px;
+    background: #1C1B2E;
+    position: relative;
+    overflow: hidden;
+  }
+  .map-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #1C1B2E 0%, #0F0E17 50%, #1a1830 100%);
+  }
+  .map-grid {
+    position: absolute; inset: 0;
+    opacity: 0.15;
+    background-image:
+      linear-gradient(#6C63FF 1px, transparent 1px),
+      linear-gradient(90deg, #6C63FF 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+  .map-road-h {
+    position: absolute; left: 0; right: 0; height: 6px; background: #252438;
+    border-top: 1px solid #2D2B45; border-bottom: 1px solid #2D2B45;
+  }
+  .map-road-v {
+    position: absolute; top: 0; bottom: 0; width: 6px; background: #252438;
+    border-left: 1px solid #2D2B45; border-right: 1px solid #2D2B45;
+  }
+  .route-line {
+    position: absolute;
+    width: 3px; background: #6C63FF;
+    border-radius: 2px;
+    box-shadow: 0 0 8px rgba(108,99,255,0.8);
+  }
+  .marker {
+    position: absolute;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .marker-pin {
+    width: 24px; height: 24px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    box-shadow: 0 0 12px rgba(108,99,255,0.8);
+  }
+  .marker-you { background: #6C63FF; }
+  .marker-dest { background: #FF8906; }
+  .marker-label {
+    font-size: 9px; font-weight: 700; color: #fff;
+    background: rgba(15,14,23,0.85);
+    padding: 2px 6px; border-radius: 6px; margin-top: 3px;
+    white-space: nowrap;
+  }
+  .map-header-overlay {
+    position: absolute; top: 0; left: 0; right: 0;
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 12px;
+    background: rgba(15,14,23,0.85);
+  }
+  .back-circle {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: #1C1B2E;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .map-dest-name { font-size: 13px; font-weight: 700; flex: 1; }
+  .active-pill {
+    display: flex; align-items: center; gap: 4px;
+    background: rgba(108,99,255,0.2);
+    border: 1px solid #6C63FF;
+    border-radius: 99px; padding: 2px 8px;
+    font-size: 9px; font-weight: 800; color: #6C63FF;
+  }
+  .pulse-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: #6C63FF;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .bottom-sheet {
+    padding: 14px 12px;
+    background: rgba(15,14,23,0.97);
+    border-top: 1px solid #2D2B45;
+  }
+  .stats-row { display: flex; gap: 8px; margin-bottom: 10px; }
+  .stat-box {
+    flex: 1; background: #252438;
+    border-radius: 12px; padding: 10px 6px;
+    text-align: center; border: 1px solid #2D2B45;
+  }
+  .stat-value { font-size: 22px; font-weight: 800; }
+  .stat-unit { font-size: 9px; color: #6C63FF; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; }
+  .stat-label { font-size: 10px; color: #A7A9BE; }
+  .trigger-info-row {
+    display: flex; justify-content: space-between;
+    font-size: 11px; color: #A7A9BE; margin-bottom: 12px;
+    padding: 0 4px;
+  }
+  .trigger-info-val { color: #6C63FF; font-weight: 600; }
+  .stop-btn {
+    background: #F25F4C; border-radius: 99px;
+    padding: 12px; text-align: center;
+    font-size: 14px; font-weight: 700; color: #fff;
+  }
+
+  /* ── NOTIFICATION ── */
+  .notif-screen {
+    width: 320px;
+    background: #0F0E17;
+    border-radius: 40px;
+    border: 3px solid #2D2B45;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+  }
+  .notif-lock {
+    height: 300px;
+    background: linear-gradient(180deg, #1C1B2E 0%, #0F0E17 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 40px 20px 20px;
+    gap: 8px;
+  }
+  .lock-time { font-size: 56px; font-weight: 100; color: #fff; line-height: 1; }
+  .lock-date { font-size: 14px; color: #A7A9BE; margin-bottom: 20px; }
+  .notif-banner {
+    width: 100%;
+    background: rgba(30,29,48,0.95);
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    gap: 10px;
+    border: 1px solid rgba(108,99,255,0.3);
+    box-shadow: 0 0 20px rgba(108,99,255,0.2);
+  }
+  .notif-app-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: #6C63FF;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .notif-content { flex: 1; }
+  .notif-app-name { font-size: 10px; color: #A7A9BE; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
+  .notif-title { font-size: 14px; font-weight: 700; color: #fff; }
+  .notif-body { font-size: 12px; color: #A7A9BE; margin-top: 2px; }
+  .notif-time { font-size: 10px; color: #A7A9BE; align-self: flex-start; }
+</style>
+</head>
+<body>
+
+<h1>⏰ ETA Clock</h1>
+<p class="subtitle">Location-Based Alarm App — UI Mockup</p>
+
+<div class="screens">
+
+  <!-- ── HOME SCREEN ── -->
+  <div class="screen-wrap">
+    <div class="screen-label">Home</div>
+    <div class="phone">
+      <div class="notch"><div class="notch-pill"></div></div>
+      <div class="screen-body">
+        <div class="home-header">
+          <span class="home-title">ETA Clock</span>
+          <div class="add-btn">+</div>
+        </div>
+
+        <div class="section-label">Active</div>
+
+        <!-- Active alarm card -->
+        <div class="alarm-card active">
+          <div class="card-header">
+            <div class="card-title-row">
+              <span class="card-icon">🚆</span>
+              <span class="card-title">Grand Central</span>
+            </div>
+            <div class="status-badge">
+              <div class="status-dot"></div>
+              ACTIVE
+            </div>
+          </div>
+          <div class="card-address">89 E 42nd St, New York, NY</div>
+          <div class="card-trigger">Alert: 1 stop remaining</div>
+          <div class="card-actions">
+            <div class="btn-view">View Map</div>
+            <div class="btn-stop">Stop</div>
+          </div>
+        </div>
+
+        <div class="section-label" style="margin-top:4px;">Past Alarms</div>
+
+        <!-- Past alarm card -->
+        <div class="alarm-card">
+          <div class="card-header">
+            <div class="card-title-row">
+              <span class="card-icon">🚗</span>
+              <span class="card-title">JFK Airport</span>
+            </div>
+            <div class="status-badge done">
+              <div class="status-dot done"></div>
+              DONE
+            </div>
+          </div>
+          <div class="card-address">Jamaica, Queens, New York</div>
+          <div class="card-trigger" style="color:#A7A9BE;">Alert: 10 min ETA</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CREATE ALARM ── -->
+  <div class="screen-wrap">
+    <div class="screen-label">Create Alarm — Step 2</div>
+    <div class="phone">
+      <div class="notch"><div class="notch-pill"></div></div>
+      <div class="screen-body">
+        <div class="create-header">
+          <span class="back-text">‹ Back</span>
+          <span class="create-title">New Alarm</span>
+          <span style="width:50px;"></span>
+        </div>
+
+        <div class="step-indicator">
+          <div class="step-dot done">✓</div>
+          <div class="step-line active"></div>
+          <div class="step-dot active">2</div>
+          <div class="step-line"></div>
+          <div class="step-dot">3</div>
+        </div>
+
+        <div class="create-body">
+          <div class="step-title">How are you travelling?</div>
+
+          <div class="mode-row">
+            <div class="mode-btn">
+              <span class="mode-emoji">🚗</span>
+              <span class="mode-label">Drive</span>
+            </div>
+            <div class="mode-btn active">
+              <span class="mode-emoji">🚆</span>
+              <span class="mode-label">Transit</span>
+            </div>
+            <div class="mode-btn">
+              <span class="mode-emoji">🚶</span>
+              <span class="mode-label">Walk</span>
+            </div>
+          </div>
+
+          <div class="step-title" style="font-size:16px;margin-bottom:10px;">Alert me when…</div>
+
+          <div class="trigger-row">
+            <div class="radio"><div></div></div>
+            <span class="trigger-emoji">⏱</span>
+            <span class="trigger-text">10 min ETA remaining</span>
+          </div>
+          <div class="trigger-row">
+            <div class="radio"><div></div></div>
+            <span class="trigger-emoji">📍</span>
+            <span class="trigger-text">Distance from destination</span>
+          </div>
+          <div class="trigger-row selected">
+            <div class="radio selected"><div class="radio-dot"></div></div>
+            <span class="trigger-emoji">🚉</span>
+            <span class="trigger-text">Stops remaining (transit)</span>
+          </div>
+        </div>
+
+        <div class="screen-footer">
+          <div class="btn-back-footer">Back</div>
+          <div class="btn-next">Next →</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ACTIVE ALARM ── -->
+  <div class="screen-wrap">
+    <div class="screen-label">Active Alarm</div>
+    <div class="phone">
+      <div class="notch"><div class="notch-pill"></div></div>
+      <div class="screen-body">
+
+        <!-- Map -->
+        <div class="map-area">
+          <div class="map-bg"></div>
+          <div class="map-grid"></div>
+
+          <!-- Roads -->
+          <div class="map-road-h" style="top:80px;"></div>
+          <div class="map-road-h" style="top:140px;"></div>
+          <div class="map-road-v" style="left:100px;"></div>
+          <div class="map-road-v" style="left:200px;"></div>
+
+          <!-- Route line -->
+          <div class="route-line" style="left:138px;top:120px;height:80px;transform:rotate(-20deg);"></div>
+
+          <!-- You marker -->
+          <div class="marker" style="left:120px;top:150px;">
+            <div class="marker-pin marker-you">📍</div>
+            <div class="marker-label">You</div>
+          </div>
+
+          <!-- Destination marker -->
+          <div class="marker" style="left:175px;top:60px;">
+            <div class="marker-pin marker-dest">🏁</div>
+            <div class="marker-label">Grand Central</div>
+          </div>
+
+          <!-- Header overlay -->
+          <div class="map-header-overlay">
+            <div class="back-circle">‹</div>
+            <span class="map-dest-name">🚆  Grand Central</span>
+            <div class="active-pill">
+              <div class="pulse-dot"></div>
+              ACTIVE
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom sheet -->
+        <div class="bottom-sheet">
+          <div class="stats-row">
+            <div class="stat-box">
+              <div class="stat-value">8</div>
+              <div class="stat-unit">min</div>
+              <div class="stat-label">ETA</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value">2.1</div>
+              <div class="stat-unit">km</div>
+              <div class="stat-label">Distance</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value">3</div>
+              <div class="stat-unit">stops</div>
+              <div class="stat-label">Remaining</div>
+            </div>
+          </div>
+
+          <div class="trigger-info-row">
+            <span>Alert when</span>
+            <span class="trigger-info-val">1 stop remaining</span>
+          </div>
+
+          <div class="stop-btn">■  Stop Alarm</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── NOTIFICATION ── -->
+  <div class="screen-wrap">
+    <div class="screen-label">Lock Screen Notification</div>
+    <div class="notif-screen">
+      <div class="notch"><div class="notch-pill"></div></div>
+      <div class="notif-lock">
+        <div class="lock-time">9:41</div>
+        <div class="lock-date">Wednesday, April 1</div>
+        <div class="notif-banner">
+          <div class="notif-app-icon">⏰</div>
+          <div class="notif-content">
+            <div class="notif-app-name">ETA Clock</div>
+            <div class="notif-title">⏰ Grand Central Terminal</div>
+            <div class="notif-body">Your stop is next! 1 stop remaining.</div>
+          </div>
+          <div class="notif-time">now</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<p style="text-align:center;color:#2D2B45;font-size:12px;margin-top:48px;">
+  ETA Clock · React Native + Expo · Google Maps
+</p>
+</body>
+</html>
